@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="SDAMS" default="default" basedir=".">
+    <description>Builds, runs, and packages the SDAMS application.</description>
+    <import file="nbproject/build-impl.xml"/>
+</project>

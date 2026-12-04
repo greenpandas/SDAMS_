@@ -7,14 +7,24 @@ A beginner-friendly Java Swing desktop application for managing academy users, c
 - Java Development Kit (JDK) 17 or newer
 - No external libraries or database required
 
+## Open in NetBeans
+
+1. In NetBeans, choose **File → Open Project**.
+2. Select the SDAMS project folder containing `build.xml`.
+3. If prompted, select a JDK 17 or newer for the project.
+4. Choose **Run Project** to launch the application.
+
+The project uses NetBeans' Java with Ant project format and adds no runtime
+libraries. Keep `data/` in the project root so the application can read and
+update its text files.
+
 ## Compile and run
 
 Run these commands from the project root:
 
 ```sh
-mkdir -p out
-javac -encoding UTF-8 -d out $(find src -name '*.java')
-java -cp out sdams.Main
+ant clean jar
+java -jar dist/SDAMS.jar
 ```
 
 The application creates `data/` and any missing data files on first launch.

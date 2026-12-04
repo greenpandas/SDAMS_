@@ -1,0 +1,3 @@
+RAT001|BKG001|USR005|Nora Wong|USR004|Sara Lim|CLS004|5|Clear and encouraging class.|2026-11-21
+RAT002|BKG002|USR006|Ethan Goh|USR004|Sara Lim|CLS004|4|Good pace.|2026-11-21
+RAT003|BKG007|USR007|Aisha Rahman|USR004|Sara Lim|CLS004|5|Helpful instructor.|2026-11-22

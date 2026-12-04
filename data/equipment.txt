@@ -1,0 +1,5 @@
+EQP001|Training Mats|Safety|8|5|GOOD|Studio A|2026-12-01
+EQP002|Punching Bags|Training|2|3|FAIR|Studio C|2026-12-01
+EQP003|Boxing Gloves|Protective|14|5|GOOD|Storage|2026-12-01
+EQP004|Uniforms|Clothing|3|5|GOOD|Storage|2026-12-01
+EQP005|Focus Pads|Training|1|2|DAMAGED|Studio B|2026-12-01

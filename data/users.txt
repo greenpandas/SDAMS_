@@ -1,0 +1,11 @@
+USR001|manager|Manager123|Maya Chen|MANAGER|0123456789|maya@example.com|ACTIVE
+USR002|admin|Admin123|Ari Tan|ADMINISTRATOR|0123456780|ari@example.com|ACTIVE
+USR003|instructor|Instructor123|Daniel Lee|INSTRUCTOR|0123456781|daniel@example.com|ACTIVE
+USR004|instructor2|Instructor123|Sara Lim|INSTRUCTOR|0123456782|sara@example.com|ACTIVE
+USR005|student|Student123|Nora Wong|STUDENT|0123456783|nora@example.com|ACTIVE
+USR006|student2|Student123|Ethan Goh|STUDENT|0123456784|ethan@example.com|ACTIVE
+USR007|student3|Student123|Aisha Rahman|STUDENT|0123456785|aisha@example.com|ACTIVE
+USR008|student4|Student123|Lucas Teo|STUDENT|0123456786|lucas@example.com|ACTIVE
+USR009|student5|Student123|Zara Noor|STUDENT|0123456787|zara@example.com|ACTIVE
+USR010|facilities|Facilities123|Ben Ho|FACILITIES_OFFICER|0123456788|ben@example.com|ACTIVE
+USR011|attendance|Attendance123|Ivy Koh|ATTENDANCE_OFFICER|0123456789|ivy@example.com|ACTIVE

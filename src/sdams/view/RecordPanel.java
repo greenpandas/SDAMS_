@@ -67,8 +67,6 @@ final class RecordPanel extends JPanel {
         };
         table = new JTable(model);
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        table.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
-        table.setFillsViewportHeight(true);
         table.setRowHeight(23);
         table.setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {
             @Override public Component getTableCellRendererComponent(JTable t, Object value, boolean selected,
@@ -82,8 +80,7 @@ final class RecordPanel extends JPanel {
                 return c;
             }
         });
-        for (int i = 0; i < headers.length; i++) table.getColumnModel().getColumn(i).setPreferredWidth(i == 0 ? 105 : 145);
-        add(new JScrollPane(table), BorderLayout.CENTER);
+        add(StyleUtil.tableScrollPane(table), BorderLayout.CENTER);
 
         JPanel bottom = new JPanel(new BorderLayout(8, 8));
         bottom.setOpaque(false);

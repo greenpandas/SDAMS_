@@ -2,7 +2,11 @@ package sdams.util;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
+import javax.swing.table.TableCellRenderer;
+import javax.swing.table.TableColumn;
 import java.awt.*;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 
 public final class StyleUtil {
     public static final Color NAVY = new Color(28, 54, 91);
@@ -35,5 +39,52 @@ public final class StyleUtil {
         panel.setBorder(new EmptyBorder(14, 16, 14, 16));
         panel.setBackground(LIGHT);
         return panel;
+    }
+
+    public static JScrollPane tableScrollPane(JTable table) {
+        table.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+        table.setFillsViewportHeight(true);
+        table.getTableHeader().setReorderingAllowed(false);
+        table.getTableHeader().setResizingAllowed(false);
+        for (int i = 0; i < table.getColumnCount(); i++) {
+            table.getColumnModel().getColumn(i).setResizable(false);
+        }
+
+        JScrollPane scroll = new JScrollPane(table);
+        Runnable resize = () -> {
+            int columns = table.getColumnCount();
+            if (columns == 0) return;
+            int[] widths = new int[columns];
+            int total = 0;
+            for (int column = 0; column < columns; column++) {
+                TableColumn tableColumn = table.getColumnModel().getColumn(column);
+                TableCellRenderer headerRenderer = tableColumn.getHeaderRenderer();
+                if (headerRenderer == null) headerRenderer = table.getTableHeader().getDefaultRenderer();
+                int width = headerRenderer.getTableCellRendererComponent(table, tableColumn.getHeaderValue(),
+                        false, false, -1, column).getPreferredSize().width + 16;
+                for (int row = 0; row < Math.min(table.getRowCount(), 200); row++) {
+                    Component cell = table.prepareRenderer(table.getCellRenderer(row, column), row, column);
+                    width = Math.max(width, cell.getPreferredSize().width + 16);
+                }
+                widths[column] = Math.max(90, Math.min(240, width));
+                total += widths[column];
+            }
+            int extra = Math.max(0, scroll.getViewport().getExtentSize().width - total);
+            for (int column = 0; column < columns; column++) {
+                int width = widths[column] + extra / columns + (column < extra % columns ? 1 : 0);
+                table.getColumnModel().getColumn(column).setPreferredWidth(width);
+            }
+        };
+        scroll.getViewport().addComponentListener(new ComponentAdapter() {
+            @Override public void componentResized(ComponentEvent event) { resize.run(); }
+        });
+        Timer resizeAfterChange = new Timer(0, event -> resize.run());
+        resizeAfterChange.setRepeats(false);
+        table.getModel().addTableModelListener(event -> {
+            if (event.getFirstRow() == javax.swing.event.TableModelEvent.HEADER_ROW) return;
+            resizeAfterChange.restart();
+        });
+        resize.run();
+        return scroll;
     }
 }

@@ -42,8 +42,7 @@ final class AttendancePanel extends JPanel {
         top.add(refresh);
         add(top, BorderLayout.NORTH);
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        table.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
-        add(new JScrollPane(table), BorderLayout.CENTER);
+        add(StyleUtil.tableScrollPane(table), BorderLayout.CENTER);
         JPanel bottom = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 5));
         bottom.setOpaque(false);
         JButton save = new JButton("Save / correct selected");

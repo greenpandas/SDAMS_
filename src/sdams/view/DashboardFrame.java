@@ -169,7 +169,7 @@ public class DashboardFrame extends JFrame {
     private JPanel overview() {
         JPanel panel = StyleUtil.paddedPanel();
         panel.add(StyleUtil.heading("Welcome, " + user.getFullName()), BorderLayout.NORTH);
-        JPanel cards = new JPanel(new GridLayout(0, 3, 12, 12));
+        JPanel cards = new JPanel(new FlowLayout(FlowLayout.LEFT, 12, 12));
         cards.setOpaque(false);
         Map<String, String> counts = new LinkedHashMap<>();
         switch (user.getRole().toUpperCase(Locale.ROOT)) {
@@ -221,6 +221,7 @@ public class DashboardFrame extends JFrame {
         }
         counts.forEach((label, value) -> {
             JPanel card = new JPanel(new BorderLayout(5, 5));
+            card.setPreferredSize(new Dimension(220, 95));
             card.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(210, 218, 228)),
                     new EmptyBorder(16, 16, 16, 16)));
             card.setBackground(Color.WHITE);

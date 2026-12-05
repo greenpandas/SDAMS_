@@ -1,11 +1,43 @@
 # Self Defence Academy Management System (SDAMS)
 
-A beginner-friendly Java Swing desktop application for managing academy users, classes, bookings, simulated payments, ratings, equipment, facility issues, and attendance. Data is stored in UTF-8 pipe-delimited text files.
+SDAMS is a Java desktop application for a Level 2 object-oriented development
+assignment. It models the day-to-day work of a self-defence academy using Java
+Swing and UTF-8, pipe-delimited text files. It has six role-specific dashboards
+and is intended for coursework demonstrations, not production use.
+
+## Features by role
+
+| Role | Current features |
+|---|---|
+| Manager | Manage administrator accounts; view staff and payment reports; export visible report rows to CSV. |
+| Administrator | Manage instructor, facilities officer, attendance officer and student accounts; view payment records. |
+| Instructor | Manage own class schedule, view received ratings and view own reported facility issues. See the facility-issue limitation below. |
+| Student | Book, reschedule or cancel classes; record simulated payments; rate an instructor after eligible attendance; view own records. |
+| Facilities Officer | Manage equipment inventory, identify low stock, export the stock report, and update recorded facility issue status and remarks. |
+| Attendance Officer | Record or correct attendance for registered students; search attendance records and export the attendance report. |
+
+Each role has a dashboard overview. Tables have fixed column order and widths
+that adapt to their contents and available space; use the horizontal scrollbar
+when a table is wider than its window.
+
+## Coursework concepts and workflows
+
+- **OOP:** `User` is an abstract superclass with six role subclasses.
+  Role-specific methods are overridden and authentication returns a `User`
+  reference. Models also represent associations between bookings, classes,
+  students, instructors, payments, ratings and attendance.
+- **Class workflow:** an instructor schedules a class; a student books and pays;
+  the administrator and manager can view the payment; an attendance officer
+  records attendance; an eligible student can then rate the instructor.
+- **Facility workflow:** existing instructor-reported issues can be processed by
+  the facilities officer. Creating and tracking issues has current limitations
+  described below.
 
 ## Requirements
 
 - Java Development Kit (JDK) 17 or newer
 - No external libraries or database required
+- Apache Ant for command-line builds (NetBeans supplies its own Ant support)
 
 ## Open in NetBeans
 
@@ -46,7 +78,7 @@ These are sample coursework credentials, not secure production passwords.
 
 ```text
 src/sdams/                 Application entry point
-src/sdams/model/           User role hierarchy
+src/sdams/model/           Role hierarchy and academy models
 src/sdams/repository/      Plain-text persistence
 src/sdams/service/         Authentication and validation
 src/sdams/view/            Swing login and role dashboards
@@ -54,11 +86,47 @@ src/sdams/util/            Swing styling and CSV export
 data/                      Pipe-delimited UTF-8 records
 screenshots/               Reserved for coursework evidence
 documentation/             Reserved for coursework documentation
+test/                      Focused UI layout checks
 ```
 
 ## Data files
 
-The application reads and writes relative to the project directory in `data/`. The delimiter is `|`; entered text containing that delimiter is rejected. Keep backups of this folder before manually editing records. Invalid record lines are ignored safely when loading.
+The application reads and writes `data/` relative to its working directory:
+
+| File | Records |
+|---|---|
+| `users.txt` | Login accounts and roles |
+| `classes.txt`, `bookings.txt` | Classes and student bookings |
+| `payments.txt`, `ratings.txt` | Simulated payments and instructor ratings |
+| `equipment.txt`, `facility_issues.txt` | Inventory and reported problems |
+| `attendance.txt` | Attendance linked to bookings |
+
+Records use one line each, with `|` between fields. The application rejects
+entered delimiters and line breaks and ignores lines with the wrong number of
+fields when reading. **Back up `data/` before manual edits:** malformed lines
+are not preserved when that file is subsequently updated. Missing files are
+created automatically; if there are no readable users, sample records are
+inserted into empty collections.
+
+## Current limitations
+
+- Passwords are stored in plain text and may appear in account tables. Use only
+  demonstration data; this application is not suitable for real credentials.
+- Payments are simulated. There is no payment gateway, automatic refund or
+  financial reconciliation. A booking with a payment record cannot be
+  rescheduled.
+- Reports use a general text search rather than all of the rubric's dedicated
+  role, status, month, year and date filters. Revenue totals count payment
+  records; bookings without a payment record are not included as pending.
+- The instructor issue form currently requires officer remarks, although that
+  field is fixed empty, blocking creation and editing of issues. Also, the instructor issue table
+  only shows `REPORTED` issues, so processed issues cannot currently be viewed
+  there. Facilities officers can process existing issues.
+- File access is designed for a local coursework demonstration; simultaneous
+  application instances do not coordinate writes. There is no database,
+  networking, automated backup, email, SMS or PDF export.
+- Sample classes have fixed dates. Create future classes when demonstrating
+  bookings, and record attendance on or after the class date.
 
 ## Troubleshooting
 

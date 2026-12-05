@@ -1,0 +1,69 @@
+package sdams.view;
+
+import sdams.model.User;
+import sdams.repository.DataStore;
+import sdams.service.AuthenticationService;
+
+import javax.swing.*;
+import java.awt.*;
+import java.util.ArrayList;
+import java.util.List;
+
+public final class DashboardLayoutTest {
+    private DashboardLayoutTest() { }
+
+    public static void main(String[] args) throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            DataStore store = new DataStore();
+            AuthenticationService authentication = new AuthenticationService(store);
+            String[][] accounts = {
+                    {"manager", "Manager123"}, {"admin", "Admin123"},
+                    {"student", "Student123"}, {"instructor", "Instructor123"},
+                    {"facilities", "Facilities123"}, {"attendance", "Attendance123"}
+            };
+            int tableCount = 0;
+            for (String[] account : accounts) {
+                User user = authentication.authenticate(account[0], account[1]).orElseThrow();
+                DashboardFrame dashboard = DashboardFrame.forUser(user, store, () -> { });
+                dashboard.setVisible(true);
+                try {
+                    JTabbedPane tabs = find(dashboard, JTabbedPane.class).get(0);
+                    JPanel overview = (JPanel) tabs.getComponentAt(0);
+                    JPanel cards = (JPanel) ((BorderLayout) overview.getLayout()).getLayoutComponent(BorderLayout.CENTER);
+                    check(cards.getComponentCount() >= 4, "Missing overview cards for " + account[0]);
+                    for (Component card : cards.getComponents()) {
+                        check(card.getWidth() == 220 && card.getHeight() == 95,
+                                "Overview cards must remain compact for " + account[0]);
+                    }
+                    for (int i = 1; i < tabs.getTabCount(); i++) {
+                        tabs.setSelectedIndex(i);
+                        dashboard.validate();
+                        for (JTable table : find(tabs.getComponentAt(i), JTable.class)) {
+                            tableCount++;
+                            check(!table.getTableHeader().getReorderingAllowed(), "Table columns can be moved");
+                            check(!table.getTableHeader().getResizingAllowed(), "Table columns can be resized");
+                            check(table.getAutoResizeMode() == JTable.AUTO_RESIZE_OFF, "Wide tables need scrolling");
+                        }
+                    }
+                } finally {
+                    dashboard.dispose();
+                }
+            }
+            check(tableCount >= 20, "Expected to check tables across all roles");
+            System.out.println("Dashboard layout checks passed for all six roles (" + tableCount + " tables).");
+        });
+    }
+
+    private static <T extends Component> List<T> find(Component root, Class<T> type) {
+        List<T> results = new ArrayList<>();
+        if (type.isInstance(root)) results.add(type.cast(root));
+        if (root instanceof Container container) {
+            for (Component child : container.getComponents()) results.addAll(find(child, type));
+        }
+        return results;
+    }
+
+    private static void check(boolean condition, String message) {
+        if (!condition) throw new AssertionError(message);
+    }
+}

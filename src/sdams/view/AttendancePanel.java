@@ -21,7 +21,7 @@ final class AttendancePanel extends JPanel {
             new String[]{"Booking ID", "Student ID", "Student Name", "Class Name", "Attendance Status"}, 0) {
         @Override public boolean isCellEditable(int row, int column) { return false; }
     };
-    private final JTable table = new JTable(model);
+    private final JTable table = StyleUtil.createTable(model);
     private final JComboBox<String> status = new JComboBox<>(new String[]{"PRESENT", "ABSENT", "LATE"});
     private final JLabel summary = new JLabel("Select a class to load active registrations.");
     private List<String[]> bookings = new ArrayList<>();

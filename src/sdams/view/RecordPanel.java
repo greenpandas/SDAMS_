@@ -65,7 +65,7 @@ final class RecordPanel extends JPanel {
         model = new DefaultTableModel(headers, 0) {
             @Override public boolean isCellEditable(int row, int column) { return false; }
         };
-        table = new JTable(model);
+        table = StyleUtil.createTable(model);
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         table.setRowHeight(23);
         table.setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {

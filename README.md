@@ -18,8 +18,9 @@ and is intended for coursework demonstrations, not production use.
 
 Each role has a dashboard overview. Tables have fixed column order and widths
 that adapt to their contents and available space; use the horizontal scrollbar
-when a table is wider than its window. When a form has invalid input or a save
-fails, its values remain available so they can be corrected or retried.
+when a table is wider than its window. Hover over a cell to see its full value
+if it is clipped. When a form has invalid input or a save fails, its values
+remain available so they can be corrected or retried.
 
 ## Coursework concepts and workflows
 

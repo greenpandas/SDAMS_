@@ -43,6 +43,16 @@ public final class DashboardLayoutTest {
                             check(!table.getTableHeader().getReorderingAllowed(), "Table columns can be moved");
                             check(!table.getTableHeader().getResizingAllowed(), "Table columns can be resized");
                             check(table.getAutoResizeMode() == JTable.AUTO_RESIZE_OFF, "Wide tables need scrolling");
+                            JScrollPane scroll = (JScrollPane) SwingUtilities.getAncestorOfClass(JScrollPane.class, table);
+                            Rectangle viewport = SwingUtilities.convertRectangle(scroll, scroll.getViewport().getBounds(), dashboard);
+                            check(viewport.x >= 0 && viewport.x + viewport.width <= dashboard.getContentPane().getWidth(),
+                                    "Table viewport extends outside dashboard for " + account[0] + ": " + viewport);
+                            JScrollBar bar = scroll.getHorizontalScrollBar();
+                            bar.setValue(bar.getMaximum());
+                            Rectangle last = table.getCellRect(0, table.getColumnCount() - 1, true);
+                            int right = scroll.getViewport().getViewPosition().x + scroll.getViewport().getExtentSize().width;
+                            check(last.x + last.width <= right,
+                                    "Last column extends beyond the viewport for " + account[0] + " tab " + tabs.getTitleAt(i));
                         }
                     }
                 } finally {

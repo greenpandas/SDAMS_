@@ -4,9 +4,11 @@ import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.TableCellRenderer;
 import javax.swing.table.TableColumn;
+import javax.swing.table.TableModel;
 import java.awt.*;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
+import java.awt.event.MouseEvent;
 
 public final class StyleUtil {
     public static final Color NAVY = new Color(28, 54, 91);
@@ -41,9 +43,23 @@ public final class StyleUtil {
         return panel;
     }
 
+    @SuppressWarnings("serial")
+    public static JTable createTable(TableModel model) {
+        return new JTable(model) {
+            @Override public String getToolTipText(MouseEvent event) {
+                int row = rowAtPoint(event.getPoint());
+                int column = columnAtPoint(event.getPoint());
+                if (row < 0 || column < 0) return null;
+                Object value = getValueAt(row, column);
+                return value == null ? null : value.toString();
+            }
+        };
+    }
+
     public static JScrollPane tableScrollPane(JTable table) {
         table.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
         table.setFillsViewportHeight(true);
+        table.setIntercellSpacing(new Dimension(8, 1));
         table.getTableHeader().setReorderingAllowed(false);
         table.getTableHeader().setResizingAllowed(false);
         for (int i = 0; i < table.getColumnCount(); i++) {

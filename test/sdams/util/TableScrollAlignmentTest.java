@@ -3,6 +3,7 @@ package sdams.util;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
+import java.awt.event.MouseEvent;
 import java.util.concurrent.atomic.AtomicReference;
 
 public final class TableScrollAlignmentTest {
@@ -17,7 +18,7 @@ public final class TableScrollAlignmentTest {
                     new Object[][]{{"USR001", "Nora Wong", "Long example description of a facility problem",
                             "IN_PROGRESS", "Officer has arranged an inspection", "Studio A"}},
                     new String[]{"User ID", "Student Name", "Description", "Status", "Officer Remarks", "Location"});
-            JTable table = new JTable(model);
+            JTable table = StyleUtil.createTable(model);
             JScrollPane scroll = StyleUtil.tableScrollPane(table);
             JFrame frame = new JFrame("Table alignment test");
             frame.add(scroll);
@@ -39,7 +40,13 @@ public final class TableScrollAlignmentTest {
                 tableRef.get().setValueAt("An updated and considerably longer officer remark to check resizing", 0, 4);
             });
             settle();
-            SwingUtilities.invokeAndWait(() -> verify(scrollRef.get(), tableRef.get()));
+            SwingUtilities.invokeAndWait(() -> {
+                JTable table = tableRef.get();
+                verify(scrollRef.get(), table);
+                Rectangle cell = table.getCellRect(0, 4, true);
+                MouseEvent event = new MouseEvent(table, MouseEvent.MOUSE_MOVED, 0, 0, cell.x + 1, cell.y + 1, 0, false);
+                check(table.getValueAt(0, 4).equals(table.getToolTipText(event)), "Long values must remain readable");
+            });
         } finally {
             SwingUtilities.invokeAndWait(() -> frameRef.get().dispose());
         }

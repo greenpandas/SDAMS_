@@ -48,7 +48,16 @@ public final class DashboardLayoutTest {
                             check(viewport.x >= 0 && viewport.x + viewport.width <= dashboard.getContentPane().getWidth(),
                                     "Table viewport extends outside dashboard for " + account[0] + ": " + viewport);
                             JScrollBar bar = scroll.getHorizontalScrollBar();
-                            bar.setValue(bar.getMaximum());
+                            for (int position : new int[]{bar.getMinimum(), bar.getMaximum() / 2, bar.getMaximum()}) {
+                                bar.setValue(position);
+                                for (int column = 0; column < table.getColumnCount(); column++) {
+                                    Point cell = SwingUtilities.convertPoint(table, table.getCellRect(0, column, true).getLocation(), scroll);
+                                    Point header = SwingUtilities.convertPoint(table.getTableHeader(),
+                                            table.getTableHeader().getHeaderRect(column).getLocation(), scroll);
+                                    check(cell.x == header.x, "Header and cell are misaligned by "
+                                            + (header.x - cell.x) + "px for " + account[0] + " tab " + tabs.getTitleAt(i));
+                                }
+                            }
                             Rectangle last = table.getCellRect(0, table.getColumnCount() - 1, true);
                             int right = scroll.getViewport().getViewPosition().x + scroll.getViewport().getExtentSize().width;
                             check(last.x + last.width <= right,

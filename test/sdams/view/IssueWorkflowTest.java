@@ -21,11 +21,11 @@ public final class IssueWorkflowTest {
             DataStore store = new DataStore();
             AuthenticationService auth = new AuthenticationService(store);
             DashboardFrame instructor = DashboardFrame.forUser(
-                    auth.authenticate("instructor", "Instructor123").orElseThrow(), store, () -> { });
+                    auth.authenticate("instructor", "3").orElseThrow(), store, () -> { });
             DashboardFrame officer = DashboardFrame.forUser(
-                    auth.authenticate("facilities", "Facilities123").orElseThrow(), store, () -> { });
+                    auth.authenticate("facilities", "5").orElseThrow(), store, () -> { });
             DashboardFrame student = DashboardFrame.forUser(
-                    auth.authenticate("student", "Student123").orElseThrow(), store, () -> { });
+                    auth.authenticate("student", "4").orElseThrow(), store, () -> { });
             String id = store.nextId("issues");
             instructor.setVisible(true);
             JTabbedPane instructorTabs = find(instructor, JTabbedPane.class).get(0);

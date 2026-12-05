@@ -66,12 +66,12 @@ The application creates `data/` and any missing data files on first launch.
 
 | Role | Username | Password |
 |---|---|---|
-| Manager | `manager` | `Manager123` |
-| Administrator | `admin` | `Admin123` |
-| Instructor | `instructor` | `Instructor123` |
-| Student | `student` | `Student123` |
-| Facilities Officer | `facilities` | `Facilities123` |
-| Attendance Officer | `attendance` | `Attendance123` |
+| Manager | `manager` | `1` |
+| Administrator | `admin` | `2` |
+| Instructor | `instructor` | `3` |
+| Student | `student` | `4` |
+| Facilities Officer | `facilities` | `5` |
+| Attendance Officer | `attendance` | `6` |
 
 These are sample coursework credentials, not secure production passwords.
 

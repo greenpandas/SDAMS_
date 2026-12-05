@@ -3,3 +3,10 @@ EQP002|Punching Bags|Training|2|3|FAIR|Studio C|2026-12-01
 EQP003|Boxing Gloves|Protective|14|5|GOOD|Storage|2026-12-01
 EQP004|Uniforms|Clothing|3|5|GOOD|Storage|2026-12-01
 EQP005|Focus Pads|Training|1|2|DAMAGED|Studio B|2026-12-01
+EQP006|Shin Guards|Protective|12|4|GOOD|Storage|2026-12-02
+EQP007|Head Guards|Protective|4|4|FAIR|Studio B|2026-12-02
+EQP008|Skipping Ropes|Training|9|3|GOOD|Studio C|2026-12-02
+EQP009|Kick Shields|Training|3|4|FAIR|Studio A|2026-12-03
+EQP010|First Aid Kits|Safety|2|2|GOOD|Reception|2026-12-03
+EQP011|Training Cones|Training|16|5|GOOD|Storage|2026-12-03
+EQP012|Floor Fan|Facility|0|1|OUT_OF_SERVICE|Studio C|2026-12-04

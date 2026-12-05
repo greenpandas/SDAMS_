@@ -9,3 +9,13 @@ USR008|student4|Student123|Lucas Teo|STUDENT|0123456786|lucas@example.com|ACTIVE
 USR009|student5|Student123|Zara Noor|STUDENT|0123456787|zara@example.com|ACTIVE
 USR010|facilities|Facilities123|Ben Ho|FACILITIES_OFFICER|0123456788|ben@example.com|ACTIVE
 USR011|attendance|Attendance123|Ivy Koh|ATTENDANCE_OFFICER|0123456789|ivy@example.com|ACTIVE
+USR012|admin2|Admin123|Farah Aziz|ADMINISTRATOR|0123456790|farah@example.com|ACTIVE
+USR013|instructor3|Instructor123|Marcus Tan|INSTRUCTOR|0123456791|marcus@example.com|ACTIVE
+USR014|instructor4|Instructor123|Priya Nair|INSTRUCTOR|0123456792|priya@example.com|ACTIVE
+USR015|student6|Student123|Amir Hassan|STUDENT|0123456793|amir@example.com|ACTIVE
+USR016|student7|Student123|Mei Lim|STUDENT|0123456794|mei@example.com|ACTIVE
+USR017|student8|Student123|Sofia Chan|STUDENT|0123456795|sofia@example.com|ACTIVE
+USR018|student9|Student123|Ravi Kumar|STUDENT|0123456796|ravi@example.com|ACTIVE
+USR019|student10|Student123|Hannah Lee|STUDENT|0123456797|hannah@example.com|ACTIVE
+USR020|facilities2|Facilities123|Noah Ong|FACILITIES_OFFICER|0123456798|noah@example.com|ACTIVE
+USR021|attendance2|Attendance123|Lina Yeo|ATTENDANCE_OFFICER|0123456799|lina@example.com|ACTIVE

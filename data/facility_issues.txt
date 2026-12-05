@@ -2,3 +2,9 @@ ISS001|USR003|Daniel Lee|Studio A mats|EQUIPMENT|Several mats are split at the e
 ISS002|USR004|Sara Lim|Studio C air conditioning|FACILITY|Cooling unit is noisy.|2026-11-24|MEDIUM|IN_PROGRESS|Maintenance inspection arranged.
 ISS003|USR003|Daniel Lee|Studio B light|FACILITY|One ceiling light is flickering.|2026-11-20|LOW|RESOLVED|Replaced the lamp on 2026-11-22.
 ISS004|USR004|Sara Lim|Focus pads|EQUIPMENT|One focus pad has a torn strap.|2026-12-01|MEDIUM|REPORTED|
+ISS005|USR013|Marcus Tan|Studio C floor fan|EQUIPMENT|The fan does not turn on.|2026-12-02|MEDIUM|REPORTED|
+ISS006|USR014|Priya Nair|Studio B head guards|EQUIPMENT|Two head guards need replacement straps.|2026-12-02|MEDIUM|IN_PROGRESS|Replacement straps have been ordered.
+ISS007|USR003|Daniel Lee|Studio A door|FACILITY|The door closer is loose.|2026-12-01|LOW|RESOLVED|Door closer tightened and tested.
+ISS008|USR004|Sara Lim|Studio B mats|EQUIPMENT|A mat edge is lifting near the entrance.|2026-12-03|HIGH|REPORTED|
+ISS009|USR013|Marcus Tan|Studio C clock|FACILITY|The wall clock stopped working.|2026-12-03|LOW|RESOLVED|Battery replaced and clock tested.
+ISS010|USR014|Priya Nair|Storage shelves|FACILITY|One shelf bracket is loose.|2026-12-04|MEDIUM|IN_PROGRESS|Area cleared while a repair is arranged.

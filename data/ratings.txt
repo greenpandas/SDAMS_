@@ -1,3 +1,8 @@
 RAT001|BKG001|USR005|Nora Wong|USR004|Sara Lim|CLS004|5|Clear and encouraging class.|2026-11-21
 RAT002|BKG002|USR006|Ethan Goh|USR004|Sara Lim|CLS004|4|Good pace.|2026-11-21
 RAT003|BKG007|USR007|Aisha Rahman|USR004|Sara Lim|CLS004|5|Helpful instructor.|2026-11-22
+RAT004|BKG009|USR015|Amir Hassan|USR004|Sara Lim|CLS006|4|Good introduction to safe throws.|2026-11-16
+RAT005|BKG010|USR016|Mei Lim|USR003|Daniel Lee|CLS007|5|Clear explanations and friendly instruction.|2026-11-23
+RAT006|BKG012|USR018|Ravi Kumar|USR013|Marcus Tan|CLS008|4|Challenging session with helpful guidance.|2026-12-03
+RAT007|BKG013|USR019|Hannah Lee|USR013|Marcus Tan|CLS008|5|Enjoyed the practical exercises.|2026-12-03
+RAT008|BKG014|USR006|Ethan Goh|USR013|Marcus Tan|CLS008|4|Good pace and clear feedback.|2026-12-03

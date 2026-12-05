@@ -17,9 +17,9 @@ public final class DashboardLayoutTest {
             DataStore store = new DataStore();
             AuthenticationService authentication = new AuthenticationService(store);
             String[][] accounts = {
-                    {"manager", "Manager123"}, {"admin", "Admin123"},
-                    {"student", "Student123"}, {"instructor", "Instructor123"},
-                    {"facilities", "Facilities123"}, {"attendance", "Attendance123"}
+                    {"manager", "1"}, {"admin", "2"},
+                    {"student", "4"}, {"instructor", "3"},
+                    {"facilities", "5"}, {"attendance", "6"}
             };
             int tableCount = 0;
             for (String[] account : accounts) {

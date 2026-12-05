@@ -18,8 +18,8 @@ public final class LiveDashboardTableTest {
         DataStore store = new DataStore();
         AuthenticationService auth = new AuthenticationService(store);
         String[][] accounts = {
-                {"manager", "Manager123"}, {"admin", "Admin123"}, {"instructor", "Instructor123"},
-                {"student", "Student123"}, {"facilities", "Facilities123"}, {"attendance", "Attendance123"}
+                {"manager", "1"}, {"admin", "2"}, {"instructor", "3"},
+                {"student", "4"}, {"facilities", "5"}, {"attendance", "6"}
         };
         AtomicInteger tableCount = new AtomicInteger();
         for (String[] account : accounts) {

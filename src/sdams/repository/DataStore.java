@@ -125,17 +125,17 @@ public final class DataStore {
         if (!rows("users").isEmpty()) return;
         Map<String, List<String[]>> initial = new LinkedHashMap<>();
         initial.put("users", List.of(
-                row("USR001","manager","Manager123","Maya Chen","MANAGER","0123456789","maya@example.com","ACTIVE"),
-                row("USR002","admin","Admin123","Ari Tan","ADMINISTRATOR","0123456780","ari@example.com","ACTIVE"),
-                row("USR003","instructor","Instructor123","Daniel Lee","INSTRUCTOR","0123456781","daniel@example.com","ACTIVE"),
-                row("USR004","instructor2","Instructor123","Sara Lim","INSTRUCTOR","0123456782","sara@example.com","ACTIVE"),
-                row("USR005","student","Student123","Nora Wong","STUDENT","0123456783","nora@example.com","ACTIVE"),
-                row("USR006","student2","Student123","Ethan Goh","STUDENT","0123456784","ethan@example.com","ACTIVE"),
-                row("USR007","student3","Student123","Aisha Rahman","STUDENT","0123456785","aisha@example.com","ACTIVE"),
-                row("USR008","student4","Student123","Lucas Teo","STUDENT","0123456786","lucas@example.com","ACTIVE"),
-                row("USR009","student5","Student123","Zara Noor","STUDENT","0123456787","zara@example.com","ACTIVE"),
-                row("USR010","facilities","Facilities123","Ben Ho","FACILITIES_OFFICER","0123456788","ben@example.com","ACTIVE"),
-                row("USR011","attendance","Attendance123","Ivy Koh","ATTENDANCE_OFFICER","0123456789","ivy@example.com","ACTIVE")));
+                row("USR001","manager","1","Maya Chen","MANAGER","0123456789","maya@example.com","ACTIVE"),
+                row("USR002","admin","2","Ari Tan","ADMINISTRATOR","0123456780","ari@example.com","ACTIVE"),
+                row("USR003","instructor","3","Daniel Lee","INSTRUCTOR","0123456781","daniel@example.com","ACTIVE"),
+                row("USR004","instructor2","3","Sara Lim","INSTRUCTOR","0123456782","sara@example.com","ACTIVE"),
+                row("USR005","student","4","Nora Wong","STUDENT","0123456783","nora@example.com","ACTIVE"),
+                row("USR006","student2","4","Ethan Goh","STUDENT","0123456784","ethan@example.com","ACTIVE"),
+                row("USR007","student3","4","Aisha Rahman","STUDENT","0123456785","aisha@example.com","ACTIVE"),
+                row("USR008","student4","4","Lucas Teo","STUDENT","0123456786","lucas@example.com","ACTIVE"),
+                row("USR009","student5","4","Zara Noor","STUDENT","0123456787","zara@example.com","ACTIVE"),
+                row("USR010","facilities","5","Ben Ho","FACILITIES_OFFICER","0123456788","ben@example.com","ACTIVE"),
+                row("USR011","attendance","6","Ivy Koh","ATTENDANCE_OFFICER","0123456789","ivy@example.com","ACTIVE")));
         initial.put("classes", List.of(
                 row("CLS001","Morning Karate","Karate","USR003","Daniel Lee","2026-11-10","09:00","60","12","25.00","Studio A","COMPLETED"),
                 row("CLS002","Judo Basics","Judo","USR004","Sara Lim","2026-12-11","10:30","60","10","30.00","Studio B","SCHEDULED"),

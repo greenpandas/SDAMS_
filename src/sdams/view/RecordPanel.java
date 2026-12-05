@@ -88,7 +88,11 @@ final class RecordPanel extends JPanel {
         buttons.setOpaque(false);
         if (editable) {
             addButton(buttons, "Add", StyleUtil.GREEN, e -> edit(null));
-            addButton(buttons, "Update selected", StyleUtil.ORANGE, e -> edit(selected()));
+            addButton(buttons, "Update selected", StyleUtil.ORANGE, e -> {
+                String[] row = selected();
+                if (row == null) message("Select a record first.");
+                else edit(row);
+            });
         }
         if (deletable) addButton(buttons, "Delete selected", StyleUtil.RED, e -> delete());
         for (Action action : this.actions) {
@@ -114,6 +118,8 @@ final class RecordPanel extends JPanel {
     }
 
     void reload() {
+        String[] selected = selected();
+        String selectedId = selected == null ? null : selected[0];
         model.setRowCount(0);
         visibleRows = new ArrayList<>();
         String query = search.getText().trim().toLowerCase(Locale.ROOT);
@@ -124,6 +130,10 @@ final class RecordPanel extends JPanel {
             Object[] display = row.clone();
             if ("equipment".equals(key) && isLowStock(row)) display[5] = row[5] + " - LOW STOCK";
             model.addRow(display);
+            if (row[0].equals(selectedId)) {
+                int index = model.getRowCount() - 1;
+                table.setRowSelectionInterval(index, index);
+            }
         }
         count.setText(summary());
         table.repaint();
@@ -191,8 +201,10 @@ final class RecordPanel extends JPanel {
 
     private void edit(String[] original) {
         if (original == null && !editable) return;
-        if (original == null && table.getSelectedRow() >= 0) { /* Add remains independent of selection. */ }
         boolean creating = original == null;
+        if (!creating && key.equals("issues") && !original[8].equalsIgnoreCase("REPORTED")) {
+            message("Only reported issues can be edited."); return;
+        }
         JComponent[] fields = new JComponent[headers.length];
         JPanel form = new JPanel(new GridBagLayout());
         GridBagConstraints c = new GridBagConstraints();
@@ -208,7 +220,7 @@ final class RecordPanel extends JPanel {
                 fields[i] = role;
             } else {
                 JTextField field = new JTextField(23);
-                field.setText(fixed ? fixedFields.get(i) : value);
+                field.setText(fixed && (creating || !key.equals("issues")) ? fixedFields.get(i) : value);
                 field.setEditable(!generatedId && !fixed);
                 fields[i] = field;
             }
@@ -216,30 +228,40 @@ final class RecordPanel extends JPanel {
         }
         JScrollPane scroll = new JScrollPane(form);
         scroll.setPreferredSize(new Dimension(560, Math.min(420, headers.length * 38 + 25)));
-        int choice = JOptionPane.showConfirmDialog(this, scroll, (creating ? "Add " : "Update ") + key,
-                JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
-        if (choice != JOptionPane.OK_OPTION) return;
-        String[] values = new String[fields.length];
-        for (int i = 0; i < fields.length; i++) {
-            values[i] = fields[i] instanceof JComboBox<?> combo
-                    ? String.valueOf(combo.getSelectedItem()).trim() : ((JTextField) fields[i]).getText().trim();
-        }
-        if (creating) values[0] = store.nextId(key);
-        else values[0] = original[0];
-        if (key.equals("users") && !creating && values[2].isBlank()) values[2] = original[2];
-        String validation = validate(values, creating);
-        if (validation != null) { message(validation); return; }
-        if (key.equals("classes") && !creating && !original[11].equalsIgnoreCase(values[11])
-                && values[11].equalsIgnoreCase("CANCELLED")
-                && JOptionPane.showConfirmDialog(this, "Cancel this class and keep its booking history?",
-                "Confirm class cancellation", JOptionPane.YES_NO_OPTION) != JOptionPane.YES_OPTION) return;
-        try {
-            if (creating) store.add(key, values);
-            else store.update(key, original[0], values);
-            reload();
-            message(creating ? "Record added successfully." : "Record updated successfully.");
-        } catch (RuntimeException ex) {
-            message(ex.getMessage() == null ? "The record could not be saved." : ex.getMessage());
+        while (JOptionPane.showConfirmDialog(this, scroll, (creating ? "Add " : "Update ") + key,
+                JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE) == JOptionPane.OK_OPTION) {
+            String[] values = new String[fields.length];
+            for (int i = 0; i < fields.length; i++) {
+                values[i] = fields[i] instanceof JComboBox<?> combo
+                        ? String.valueOf(combo.getSelectedItem()).trim() : ((JTextField) fields[i]).getText().trim();
+            }
+            if (!creating) values[0] = original[0];
+            if (key.equals("users") && !creating && values[2].isBlank()) values[2] = original[2];
+            String validation = validate(values, creating);
+            if (validation != null) { message(validation); continue; }
+            if (key.equals("classes") && !creating && !original[11].equalsIgnoreCase(values[11])
+                    && values[11].equalsIgnoreCase("CANCELLED")
+                    && JOptionPane.showConfirmDialog(this, "Cancel this class and keep its booking history?",
+                    "Confirm class cancellation", JOptionPane.YES_NO_OPTION) != JOptionPane.YES_OPTION) continue;
+            try {
+                if (creating) {
+                    values[0] = store.nextId(key);
+                    store.add(key, values);
+                } else {
+                    if (key.equals("issues")) {
+                        String[] current = store.rows("issues").stream().filter(r -> r[0].equals(original[0]))
+                                .findFirst().orElseThrow(() -> new IllegalStateException("Issue no longer exists."));
+                        if (!current[8].equalsIgnoreCase("REPORTED"))
+                            throw new IllegalStateException("Only reported issues can be edited.");
+                    }
+                    store.update(key, original[0], values);
+                }
+                reload();
+                message(creating ? "Record added successfully." : "Record updated successfully.");
+                return;
+            } catch (RuntimeException ex) {
+                message(ex.getMessage() == null ? "The record could not be saved." : ex.getMessage());
+            }
         }
     }
 
@@ -249,7 +271,8 @@ final class RecordPanel extends JPanel {
                 return "Fields must not contain | or line breaks.";
         }
         for (int i = 1; i < values.length; i++) {
-            if (values[i].isBlank() && !(key.equals("users") && i == 2 && !creating))
+            if (values[i].isBlank() && !(key.equals("users") && i == 2 && !creating)
+                    && !(key.equals("issues") && i == 9))
                 return headers[i] + " is required.";
         }
         if (key.equals("users")) {
@@ -276,6 +299,12 @@ final class RecordPanel extends JPanel {
     private void delete() {
         String[] row = selected();
         if (row == null) { message("Select a record to delete."); return; }
+        if (key.equals("issues")) {
+            String[] current = store.rows("issues").stream().filter(r -> r[0].equals(row[0])).findFirst().orElse(null);
+            if (current == null || !current[8].equalsIgnoreCase("REPORTED")) {
+                message("Only reported issues can be deleted."); return;
+            }
+        }
         if (key.equals("users") && row[0].equals("USR001")) { message("The sample Manager account cannot be deleted here."); return; }
         if (key.equals("classes") && store.rows("bookings").stream().anyMatch(b -> b[3].equals(row[0]))) {
             message("This class has bookings and cannot be deleted. Cancel it instead."); return;

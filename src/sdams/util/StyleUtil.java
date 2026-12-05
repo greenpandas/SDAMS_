@@ -51,6 +51,8 @@ public final class StyleUtil {
         }
 
         JScrollPane scroll = new JScrollPane(table);
+        scroll.setMinimumSize(new Dimension(0, 0));
+        scroll.setViewportBorder(new EmptyBorder(0, 4, 0, 4));
         Runnable resize = () -> {
             int columns = table.getColumnCount();
             if (columns == 0) return;

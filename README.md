@@ -11,14 +11,15 @@ and is intended for coursework demonstrations, not production use.
 |---|---|
 | Manager | Manage administrator accounts; view staff and payment reports; export visible report rows to CSV. |
 | Administrator | Manage instructor, facilities officer, attendance officer and student accounts; view payment records. |
-| Instructor | Manage own class schedule, view received ratings and view own reported facility issues. See the facility-issue limitation below. |
+| Instructor | Manage own class schedule, report facility issues, view issue updates and received ratings. |
 | Student | Book, reschedule or cancel classes; record simulated payments; rate an instructor after eligible attendance; view own records. |
 | Facilities Officer | Manage equipment inventory, identify low stock, export the stock report, and update recorded facility issue status and remarks. |
 | Attendance Officer | Record or correct attendance for registered students; search attendance records and export the attendance report. |
 
 Each role has a dashboard overview. Tables have fixed column order and widths
 that adapt to their contents and available space; use the horizontal scrollbar
-when a table is wider than its window.
+when a table is wider than its window. When a form has invalid input or a save
+fails, its values remain available so they can be corrected or retried.
 
 ## Coursework concepts and workflows
 
@@ -29,9 +30,8 @@ when a table is wider than its window.
 - **Class workflow:** an instructor schedules a class; a student books and pays;
   the administrator and manager can view the payment; an attendance officer
   records attendance; an eligible student can then rate the instructor.
-- **Facility workflow:** existing instructor-reported issues can be processed by
-  the facilities officer. Creating and tracking issues has current limitations
-  described below.
+- **Facility workflow:** an instructor reports an issue; a facilities officer
+  updates its status and remarks; the instructor can view those updates.
 
 ## Requirements
 
@@ -123,10 +123,6 @@ own data and do not automatically receive the additional bundled records.
 - Reports use a general text search rather than all of the rubric's dedicated
   role, status, month, year and date filters. Revenue totals count payment
   records; bookings without a payment record are not included as pending.
-- The instructor issue form currently requires officer remarks, although that
-  field is fixed empty, blocking creation and editing of issues. Also, the instructor issue table
-  only shows `REPORTED` issues, so processed issues cannot currently be viewed
-  there. Facilities officers can process existing issues.
 - File access is designed for a local coursework demonstration; simultaneous
   application instances do not coordinate writes. There is no database,
   networking, automated backup, email, SMS or PDF export.

@@ -135,7 +135,7 @@ public class DashboardFrame extends JFrame {
                 true, false, Map.of(3, user.getId(), 4, user.getFullName()), List.of(
                         new RecordPanel.Action("Cancel selected class", this::cancelClass, StyleUtil.RED)), false));
         addTab("Issue Facility Problem", records("issues", "My Facility Issues",
-                r -> r[1].equals(user.getId()) && r[8].equalsIgnoreCase("REPORTED"), true, true,
+                r -> r[1].equals(user.getId()), true, true,
                 Map.of(1, user.getId(), 2, user.getFullName(), 6, LocalDate.now().toString(),
                         8, "REPORTED", 9, ""), List.of(), false));
         addTab("View Instructor Rating", records("ratings", "Ratings Received",
@@ -273,17 +273,21 @@ public class DashboardFrame extends JFrame {
                 && r[5].compareTo(LocalDate.now().toString()) >= 0 && !r[0].equals(booking[3])).toList();
         if (options.isEmpty()) { RecordPanel.message("No future classes are available."); return; }
         String[] labels = options.stream().map(r -> r[0] + " - " + r[1] + " (" + r[5] + ")").toArray(String[]::new);
-        String chosen = (String) JOptionPane.showInputDialog(this, "Choose a new class", "Reschedule",
-                JOptionPane.PLAIN_MESSAGE, null, labels, labels[0]);
-        if (chosen == null) return;
-        String[] target = options.get(Arrays.asList(labels).indexOf(chosen));
-        long enrolled = store.rows("bookings").stream().filter(b -> b[3].equals(target[0]) && !b[6].equals("CANCELLED")).count();
-        boolean duplicate = store.rows("bookings").stream().anyMatch(b -> !b[0].equals(booking[0])
-                && b[1].equals(user.getId()) && b[3].equals(target[0]) && !b[6].equals("CANCELLED"));
-        if (duplicate || enrolled >= integer(target[8])) { RecordPanel.message("Class is full or already booked."); return; }
-        booking[3] = target[0]; booking[4] = target[1];
-        try { store.update("bookings", booking[0], booking); RecordPanel.message("Booking rescheduled."); }
-        catch (RuntimeException ex) { RecordPanel.message("Unable to reschedule booking."); }
+        JComboBox<String> choices = new JComboBox<>(labels);
+        while (JOptionPane.showConfirmDialog(this, choices, "Choose a new class",
+                JOptionPane.OK_CANCEL_OPTION) == JOptionPane.OK_OPTION) {
+            String[] target = options.get(choices.getSelectedIndex());
+            long enrolled = store.rows("bookings").stream().filter(b -> b[3].equals(target[0]) && !b[6].equals("CANCELLED")).count();
+            boolean duplicate = store.rows("bookings").stream().anyMatch(b -> !b[0].equals(booking[0])
+                    && b[1].equals(user.getId()) && b[3].equals(target[0]) && !b[6].equals("CANCELLED"));
+            if (duplicate || enrolled >= integer(target[8])) {
+                RecordPanel.message("Class is full or already booked."); continue;
+            }
+            String[] updated = booking.clone();
+            updated[3] = target[0]; updated[4] = target[1];
+            try { store.update("bookings", updated[0], updated); RecordPanel.message("Booking rescheduled."); return; }
+            catch (RuntimeException ex) { RecordPanel.message("Unable to reschedule booking: " + ex.getMessage()); }
+        }
     }
 
     private void cancelBooking(String[] booking) {
@@ -307,44 +311,58 @@ public class DashboardFrame extends JFrame {
         String[] clazz = store.rows("classes").stream().filter(c -> c[0].equals(booking[3])).findFirst().orElse(null);
         if (clazz == null) { RecordPanel.message("Related class could not be found."); return; }
         String[] methods = {"CASH", "CARD", "ONLINE_TRANSFER"};
-        String method = (String) JOptionPane.showInputDialog(this, "Payment method", "Simulated payment",
-                JOptionPane.PLAIN_MESSAGE, null, methods, methods[0]);
-        if (method == null) return;
-        Booking domainBooking = models.booking(booking);
-        Payment payment = new Payment(existingPayment == null ? store.nextId("payments") : existingPayment[0],
-                domainBooking, models.trainingClass(clazz).getFee(), method, LocalDate.now(), "PAID");
-        String[] record = {payment.getId(), payment.getBooking().getId(), payment.getBooking().getStudent().getId(),
-                payment.getBooking().getStudent().getFullName(), payment.getAmount().toPlainString(),
-                payment.getPaymentMethod(), payment.getPaymentDate().toString(), payment.getStatus()};
-        try {
-            if (existingPayment == null) store.add("payments", record);
-            else store.update("payments", existingPayment[0], record);
-            RecordPanel.message("Payment recorded successfully.");
+        JComboBox<String> method = new JComboBox<>(methods);
+        JPanel form = new JPanel(new BorderLayout(8, 8));
+        form.add(new JLabel("Payment method"), BorderLayout.WEST);
+        form.add(method, BorderLayout.CENTER);
+        while (JOptionPane.showConfirmDialog(this, form, "Simulated payment",
+                JOptionPane.OK_CANCEL_OPTION) == JOptionPane.OK_OPTION) {
+            try {
+                Booking domainBooking = models.booking(booking);
+                Payment payment = new Payment(existingPayment == null ? store.nextId("payments") : existingPayment[0],
+                        domainBooking, models.trainingClass(clazz).getFee(), String.valueOf(method.getSelectedItem()),
+                        LocalDate.now(), "PAID");
+                String[] record = {payment.getId(), payment.getBooking().getId(), payment.getBooking().getStudent().getId(),
+                        payment.getBooking().getStudent().getFullName(), payment.getAmount().toPlainString(),
+                        payment.getPaymentMethod(), payment.getPaymentDate().toString(), payment.getStatus()};
+                if (existingPayment == null) store.add("payments", record);
+                else store.update("payments", existingPayment[0], record);
+                RecordPanel.message("Payment recorded successfully.");
+                return;
+            } catch (RuntimeException ex) { RecordPanel.message("Payment could not be recorded: " + ex.getMessage()); }
         }
-        catch (RuntimeException ex) { RecordPanel.message("Payment could not be recorded."); }
     }
 
     private void rateInstructor(String[] attendance) {
         if (store.rows("ratings").stream().anyMatch(r -> r[1].equals(attendance[1]))) {
             RecordPanel.message("This booking already has a rating."); return;
         }
-        String score = JOptionPane.showInputDialog(this, "Rating score from 1 to 5:");
-        if (score == null) return;
-        String comment = JOptionPane.showInputDialog(this, "Optional comment:");
-        if (comment == null) comment = "";
-        try {
-            int rating = Integer.parseInt(score.trim());
-            if (rating < 1 || rating > 5 || comment.contains("|") || comment.contains("\n")) throw new IllegalArgumentException();
-            Attendance attendedClass = models.attendance(attendance);
-            Rating domainRating = new Rating(store.nextId("ratings"), attendedClass.getBooking(), attendedClass.getStudent(),
-                    attendedClass.getInstructor(), attendedClass.getTrainingClass(), rating, comment, LocalDate.now());
-            String[] record = {domainRating.getId(), domainRating.getBooking().getId(), domainRating.getStudent().getId(),
-                    domainRating.getStudent().getFullName(), domainRating.getInstructor().getId(),
-                    domainRating.getInstructor().getFullName(), domainRating.getTrainingClass().getId(),
-                    String.valueOf(domainRating.getScore()), domainRating.getComment(), domainRating.getRatingDate().toString()};
-            store.add("ratings", record);
-            RecordPanel.message("Thank you. Your rating was submitted.");
-        } catch (RuntimeException ex) { RecordPanel.message("Enter a score from 1 to 5 and a comment without |."); }
+        JTextField score = new JTextField(10), comment = new JTextField(28);
+        JPanel form = new JPanel(new GridLayout(0, 1, 5, 5));
+        form.add(new JLabel("Rating score from 1 to 5")); form.add(score);
+        form.add(new JLabel("Optional comment")); form.add(comment);
+        while (JOptionPane.showConfirmDialog(this, form, "Rate instructor",
+                JOptionPane.OK_CANCEL_OPTION) == JOptionPane.OK_OPTION) {
+            int rating;
+            try { rating = Integer.parseInt(score.getText().trim()); }
+            catch (NumberFormatException ex) { RecordPanel.message("Enter a score from 1 to 5."); continue; }
+            String text = comment.getText().trim();
+            if (rating < 1 || rating > 5 || text.contains("|") || text.contains("\n") || text.contains("\r")) {
+                RecordPanel.message("Enter a score from 1 to 5 and a comment without | or line breaks."); continue;
+            }
+            try {
+                Attendance attendedClass = models.attendance(attendance);
+                Rating domainRating = new Rating(store.nextId("ratings"), attendedClass.getBooking(), attendedClass.getStudent(),
+                        attendedClass.getInstructor(), attendedClass.getTrainingClass(), rating, text, LocalDate.now());
+                String[] record = {domainRating.getId(), domainRating.getBooking().getId(), domainRating.getStudent().getId(),
+                        domainRating.getStudent().getFullName(), domainRating.getInstructor().getId(),
+                        domainRating.getInstructor().getFullName(), domainRating.getTrainingClass().getId(),
+                        String.valueOf(domainRating.getScore()), domainRating.getComment(), domainRating.getRatingDate().toString()};
+                store.add("ratings", record);
+                RecordPanel.message("Thank you. Your rating was submitted.");
+                return;
+            } catch (RuntimeException ex) { RecordPanel.message("Rating could not be saved: " + ex.getMessage()); }
+        }
     }
 
     private String userName(String id) {
@@ -367,14 +385,24 @@ public class DashboardFrame extends JFrame {
         JTextField remarks = new JTextField(issue[9], 28);
         JPanel form = new JPanel(new GridLayout(0, 1, 5, 5));
         form.add(new JLabel("Status")); form.add(status); form.add(new JLabel("Officer remarks")); form.add(remarks);
-        if (JOptionPane.showConfirmDialog(this, form, "Update facility issue", JOptionPane.OK_CANCEL_OPTION) != JOptionPane.OK_OPTION) return;
-        String newStatus = String.valueOf(status.getSelectedItem());
-        if (newStatus.equals("RESOLVED") && remarks.getText().trim().length() < 5) {
-            RecordPanel.message("Add meaningful remarks before resolving the issue."); return;
+        while (JOptionPane.showConfirmDialog(this, form, "Update facility issue",
+                JOptionPane.OK_CANCEL_OPTION) == JOptionPane.OK_OPTION) {
+            String newStatus = String.valueOf(status.getSelectedItem());
+            String text = remarks.getText().trim();
+            if (newStatus.equals("RESOLVED") && text.length() < 5) {
+                RecordPanel.message("Add meaningful remarks before resolving the issue."); continue;
+            }
+            if (text.contains("|") || text.contains("\n") || text.contains("\r")) {
+                RecordPanel.message("Remarks cannot contain | or line breaks."); continue;
+            }
+            String[] updated = issue.clone();
+            updated[8] = newStatus; updated[9] = text;
+            try {
+                store.update("issues", updated[0], updated);
+                RecordPanel.message("Facility issue updated.");
+                return;
+            } catch (RuntimeException ex) { RecordPanel.message("Unable to update facility issue: " + ex.getMessage()); }
         }
-        issue[8] = newStatus; issue[9] = remarks.getText().trim();
-        try { store.update("issues", issue[0], issue); RecordPanel.message("Facility issue updated."); }
-        catch (RuntimeException ex) { RecordPanel.message("Unable to update facility issue."); }
     }
 
     private void refreshPanels(Component component) {

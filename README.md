@@ -77,6 +77,9 @@ These are sample coursework credentials, not secure production passwords.
 
 ## Project layout
 
+For a detailed file-by-file and workflow explanation, see
+[`documentation/CODE_ANALYSIS.md`](documentation/CODE_ANALYSIS.md).
+
 ```text
 src/sdams/                 Application entry point
 src/sdams/model/           Role hierarchy and academy models
@@ -87,7 +90,7 @@ src/sdams/util/            Swing styling and CSV export
 data/                      Pipe-delimited UTF-8 records
 screenshots/               Reserved for coursework evidence
 documentation/             Reserved for coursework documentation
-test/                      Focused UI layout checks
+test/                      Focused UI layout and workflow checks
 ```
 
 ## Data files

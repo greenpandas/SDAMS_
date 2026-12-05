@@ -108,6 +108,11 @@ are not preserved when that file is subsequently updated. Missing files are
 created automatically; if there are no readable users, sample records are
 inserted into empty collections.
 
+The bundled `data/` files include additional linked examples across all roles,
+including completed and scheduled classes, bookings, payments, attendance,
+ratings, equipment and facility issues. Existing installations retain their
+own data and do not automatically receive the additional bundled records.
+
 ## Current limitations
 
 - Passwords are stored in plain text and may appear in account tables. Use only

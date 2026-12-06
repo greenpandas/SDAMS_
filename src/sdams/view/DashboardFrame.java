@@ -169,7 +169,9 @@ public class DashboardFrame extends JFrame {
     private JPanel overview() {
         JPanel panel = StyleUtil.paddedPanel();
         panel.add(StyleUtil.heading("Welcome, " + user.getFullName()), BorderLayout.NORTH);
-        JPanel cards = new JPanel(new FlowLayout(FlowLayout.LEFT, 12, 12));
+        JPanel cards = new JPanel();
+        cards.setLayout(new BoxLayout(cards, BoxLayout.Y_AXIS));
+        cards.setBorder(new EmptyBorder(8, 0, 0, 0));
         cards.setOpaque(false);
         Map<String, String> counts = new LinkedHashMap<>();
         switch (user.getRole().toUpperCase(Locale.ROOT)) {
@@ -220,100 +222,25 @@ public class DashboardFrame extends JFrame {
             default -> { }
         }
         counts.forEach((label, value) -> {
-            JPanel card = new JPanel(new BorderLayout(5, 5));
-            card.setPreferredSize(new Dimension(220, 95));
+            if (cards.getComponentCount() > 0) cards.add(Box.createVerticalStrut(8));
+            JPanel card = new JPanel(new BorderLayout(12, 0));
+            card.setPreferredSize(new Dimension(520, 60));
+            card.setMaximumSize(new Dimension(520, 60));
+            card.setAlignmentX(Component.LEFT_ALIGNMENT);
             card.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(210, 218, 228)),
-                    new EmptyBorder(16, 16, 16, 16)));
+                    new EmptyBorder(10, 16, 10, 16)));
             card.setBackground(Color.WHITE);
             JLabel title = new JLabel(label);
             title.setForeground(StyleUtil.NAVY);
+            title.setFont(new Font("SansSerif", Font.BOLD, 15));
             JLabel total = new JLabel(String.valueOf(value));
             total.setFont(new Font("SansSerif", Font.BOLD, 24));
-            card.add(title, BorderLayout.NORTH); card.add(total, BorderLayout.CENTER);
+            total.setForeground(StyleUtil.NAVY);
+            card.add(title, BorderLayout.CENTER); card.add(total, BorderLayout.EAST);
             cards.add(card);
         });
         panel.add(cards, BorderLayout.CENTER);
-        panel.add(overviewHelp(), BorderLayout.SOUTH);
         return panel;
-    }
-
-    private JPanel overviewHelp() {
-        String[] destinations;
-        String[] tips;
-        switch (user.getRole().toUpperCase(Locale.ROOT)) {
-            case "MANAGER" -> {
-                destinations = new String[]{"Manage Administrators", "Staff Report", "Revenue Report"};
-                tips = new String[]{"Manage administrator accounts.",
-                        "Review staff and payment records.", "Export reports when needed."};
-            }
-            case "ADMINISTRATOR" -> {
-                destinations = new String[]{"Manage Staff", "Manage Students", "Payment Records"};
-                tips = new String[]{"Keep staff and student details current.",
-                        "Review payment records.", "Search a table to find a record."};
-            }
-            case "INSTRUCTOR" -> {
-                destinations = new String[]{"Manage Class Schedule", "Issue Facility Problem", "View Instructor Rating"};
-                tips = new String[]{"Schedule your classes.",
-                        "Report issues and check officer updates.", "Review feedback from students."};
-            }
-            case "STUDENT" -> {
-                destinations = new String[]{"Book Classes", "My Bookings", "Instructor Rating"};
-                tips = new String[]{"Book an available class.",
-                        "Manage bookings and record payments.", "Rate a class after eligible attendance."};
-            }
-            case "FACILITIES_OFFICER" -> {
-                destinations = new String[]{"Equipment Inventory", "Facility Problem Management", "Equipment Stock Report"};
-                tips = new String[]{"Review equipment and low stock.",
-                        "Update issue status and remarks.", "Export the equipment stock report."};
-            }
-            case "ATTENDANCE_OFFICER" -> {
-                destinations = new String[]{"Manage Class Attendance", "Attendance Records", "Attendance Report"};
-                tips = new String[]{"Select a class and registered student.",
-                        "Record attendance on or after class day.", "Review or export attendance records."};
-            }
-            default -> throw new IllegalStateException("Unknown role");
-        }
-
-        JPanel help = new JPanel(new GridLayout(1, 2, 12, 0));
-        help.setOpaque(false);
-        help.setPreferredSize(new Dimension(0, 155));
-        JPanel shortcuts = overviewSection("Quick actions");
-        JPanel buttons = new JPanel(new GridLayout(3, 1, 0, 4));
-        buttons.setOpaque(false);
-        for (String destination : destinations) {
-            JButton button = new JButton(destination);
-            StyleUtil.styleButton(button, StyleUtil.BLUE);
-            button.setBorder(new EmptyBorder(3, 8, 3, 8));
-            button.addActionListener(e -> tabs.setSelectedIndex(tabs.indexOfTab(destination)));
-            buttons.add(button);
-        }
-        shortcuts.add(buttons, BorderLayout.CENTER);
-
-        JPanel guidance = overviewSection("Your workflow");
-        JPanel steps = new JPanel(new GridLayout(3, 1, 0, 4));
-        steps.setOpaque(false);
-        for (int i = 0; i < tips.length; i++) {
-            JLabel step = new JLabel((i + 1) + ". " + tips[i]);
-            step.setForeground(StyleUtil.NAVY);
-            steps.add(step);
-        }
-        guidance.add(steps, BorderLayout.CENTER);
-        help.add(shortcuts);
-        help.add(guidance);
-        return help;
-    }
-
-    private JPanel overviewSection(String title) {
-        JPanel section = new JPanel(new BorderLayout(0, 6));
-        section.setBackground(Color.WHITE);
-        section.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(new Color(210, 218, 228)),
-                new EmptyBorder(10, 12, 10, 12)));
-        JLabel heading = new JLabel(title);
-        heading.setFont(new Font("SansSerif", Font.BOLD, 15));
-        heading.setForeground(StyleUtil.NAVY);
-        section.add(heading, BorderLayout.NORTH);
-        return section;
     }
 
     private long count(String key, Predicate<String[]> predicate) { return store.rows(key).stream().filter(predicate).count(); }

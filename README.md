@@ -16,8 +16,8 @@ and is intended for coursework demonstrations, not production use.
 | Facilities Officer | Manage equipment inventory, identify low stock, export the stock report, and update recorded facility issue status and remarks. |
 | Attendance Officer | Record or correct attendance for registered students; search attendance records and export the attendance report. |
 
-Each role has a dashboard overview with summary cards, quick links to common
-tasks and a short workflow guide. Tables have fixed column order and widths
+Each role has a dashboard overview with vertically arranged summary bars.
+Tables have fixed column order and widths
 that adapt to their contents and available space; use the horizontal scrollbar
 when a table is wider than its window. Hover over a cell to see its full value
 if it is clipped. When a form has invalid input or a save fails, its values

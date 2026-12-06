@@ -367,7 +367,7 @@ The private role methods configure the following tabs:
 | `instructorTabs` | Own classes (add/update and cancel); own issues (add/update/delete while reported); ratings received. |
 | `studentTabs` | Scheduled classes dated today or later (book); own bookings (reschedule/cancel/pay); own payments; own present/late attendance (rate); own ratings. |
 | `facilitiesTabs` | Equipment inventory (add/update/delete); all issues (process); equipment stock report (CSV). |
-| `attendanceTabs` | Dedicated attendance entry; all attendance records; attendance report (CSV). |
+| `attendanceTabs` | Dedicated attendance entry; a combined Attendance Attendance tab for searching all attendance records and exporting them as CSV. |
 
 `records(...)` simply constructs a `RecordPanel` with its collection, title,
 scope predicate, edit/delete flags, fixed fields, custom actions and export

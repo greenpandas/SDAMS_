@@ -28,6 +28,27 @@ public final class DashboardLayoutTest {
                 dashboard.setVisible(true);
                 try {
                     JTabbedPane tabs = find(dashboard, JTabbedPane.class).get(0);
+                    if (account[0].equals("attendance")) {
+                        check(tabs.indexOfTab("Manage Class Attendance") >= 0, "Attendance entry tab missing");
+                        check(tabs.indexOfTab("Attendance Records") < 0 && tabs.indexOfTab("Attendance Report") < 0,
+                                "Duplicate attendance tabs remain");
+                        int index = tabs.indexOfTab("Attendance Attendance");
+                        check(index >= 0, "Combined attendance tab missing");
+                        tabs.setSelectedIndex(index);
+                        Component report = tabs.getSelectedComponent();
+                        JTable attendance = find(report, JTable.class).get(0);
+                        check(attendance.getRowCount() == store.rows("attendance").size(), "Attendance rows missing");
+                        check(find(report, JButton.class).stream().anyMatch(button -> button.getText().equals("Export CSV")),
+                                "Attendance CSV export missing");
+                        JTextField search = find(report, JTextField.class).get(0);
+                        search.setText("no-such-attendance-record");
+                        search.postActionEvent();
+                        check(attendance.getRowCount() == 0, "Attendance search did not filter rows");
+                        find(report, JButton.class).stream().filter(button -> button.getText().equals("Refresh"))
+                                .findFirst().orElseThrow().doClick();
+                        check(attendance.getRowCount() == store.rows("attendance").size(), "Attendance refresh failed");
+                        tabs.setSelectedIndex(0);
+                    }
                     JPanel overview = (JPanel) tabs.getComponentAt(0);
                     JPanel cards = (JPanel) ((BorderLayout) overview.getLayout()).getLayoutComponent(BorderLayout.CENTER);
                     JLabel welcome = (JLabel) ((BorderLayout) overview.getLayout()).getLayoutComponent(BorderLayout.NORTH);
@@ -95,7 +116,7 @@ public final class DashboardLayoutTest {
                     dashboard.dispose();
                 }
             }
-            check(tableCount >= 20, "Expected to check tables across all roles");
+            check(tableCount >= 19, "Expected to check tables across all roles");
             System.out.println("Dashboard layout checks passed for all six roles (" + tableCount + " tables).");
         });
     }

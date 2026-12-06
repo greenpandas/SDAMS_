@@ -52,7 +52,7 @@ public final class LiveDashboardTableTest {
                 SwingUtilities.invokeAndWait(() -> frame.get().dispose());
             }
         }
-        check(tableCount.get() >= 20, "Expected tables from all six roles");
+        check(tableCount.get() >= 19, "Expected tables from all six roles");
         System.out.println("Checked " + tableCount + " live role tables at two window sizes.");
     }
 

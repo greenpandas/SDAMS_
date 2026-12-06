@@ -154,9 +154,7 @@ public class DashboardFrame extends JFrame {
 
     private void attendanceTabs() {
         addTab("Manage Class Attendance", new AttendancePanel(store));
-        addTab("Attendance Records", records("attendance", "Attendance Records",
-                r -> true, false, false, Map.of(), List.of(), false));
-        addTab("Attendance Report", records("attendance", "Attendance Report",
+        addTab("Attendance Attendance", records("attendance", "Attendance Attendance",
                 r -> true, false, false, Map.of(), List.of(), true));
     }
 

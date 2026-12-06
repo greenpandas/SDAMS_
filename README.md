@@ -14,7 +14,7 @@ and is intended for coursework demonstrations, not production use.
 | Instructor | Manage own class schedule, report facility issues, view issue updates and received ratings. |
 | Student | Book, reschedule or cancel classes; record simulated payments; rate an instructor after eligible attendance; view own records. |
 | Facilities Officer | Manage equipment inventory, identify low stock, export the stock report, and update recorded facility issue status and remarks. |
-| Attendance Officer | Record or correct attendance for registered students; search attendance records and export the attendance report. |
+| Attendance Officer | Record or correct attendance for registered students; search and export records in the Attendance Attendance tab. |
 
 Each role has a dashboard overview with centered, vertically arranged summary bars.
 Tables have fixed column order and widths

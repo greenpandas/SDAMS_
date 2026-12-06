@@ -30,6 +30,9 @@ public final class DashboardLayoutTest {
                     JTabbedPane tabs = find(dashboard, JTabbedPane.class).get(0);
                     JPanel overview = (JPanel) tabs.getComponentAt(0);
                     JPanel cards = (JPanel) ((BorderLayout) overview.getLayout()).getLayoutComponent(BorderLayout.CENTER);
+                    JLabel welcome = (JLabel) ((BorderLayout) overview.getLayout()).getLayoutComponent(BorderLayout.NORTH);
+                    check(welcome.getHorizontalAlignment() == SwingConstants.CENTER,
+                            "Welcome heading is not centered for " + account[0]);
                     List<JPanel> bars = new ArrayList<>();
                     for (Component component : cards.getComponents())
                         if (component instanceof JPanel bar) bars.add(bar);
@@ -39,12 +42,17 @@ public final class DashboardLayoutTest {
                     for (int[] size : new int[][]{{900, 600}, {1120, 720}}) {
                         dashboard.setSize(size[0], size[1]);
                         dashboard.validate();
+                        check(Math.abs((2 * welcome.getX() + welcome.getWidth())
+                                        - (2 * cards.getX() + cards.getWidth())) <= 1,
+                                "Welcome and bars do not share a center for " + account[0]);
                         int previousBottom = 0;
                         for (JPanel bar : bars) {
                             check(bar.getWidth() == 520 && bar.getHeight() == 60,
                                     "Overview bar size incorrect for " + account[0]);
-                            check(bar.getX() == 0 && bar.getY() >= previousBottom,
-                                    "Overview bars are not vertically stacked for " + account[0]);
+                            check(Math.abs(2 * bar.getX() + bar.getWidth() - cards.getWidth()) <= 1
+                                            && bar.getY() >= previousBottom,
+                                    "Overview bars are not centered and stacked for " + account[0]
+                                            + ": " + bar.getBounds() + ", container " + cards.getSize());
                             check(bar.getY() + bar.getHeight() <= cards.getHeight()
                                             && bar.getX() + bar.getWidth() < cards.getWidth(),
                                     "Overview bar clipped or too wide for " + account[0]);

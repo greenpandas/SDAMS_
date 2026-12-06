@@ -88,6 +88,10 @@ public final class LoginFrame extends JFrame {
             DashboardFrame dashboard = DashboardFrame.forUser(user, store, () -> {
                 new LoginFrame(store).setVisible(true);
             });
+            JOptionPane.showMessageDialog(this,
+                    "Login successful.\nUsername: " + user.getUsername()
+                            + "\nUser ID: " + user.getId() + "\nRole: " + user.getRoleName(),
+                    "Login successful", JOptionPane.INFORMATION_MESSAGE);
             dashboard.setVisible(true);
             dispose();
         } catch (RuntimeException ex) {

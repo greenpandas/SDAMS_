@@ -345,7 +345,9 @@ minimum window size. The Login button and Enter in the password field call
 confirmation. `login()` trims the username but not the password, rejects
 empty input, calls the authentication service, and either displays an error
 or opens the appropriate dashboard. Runtime errors during login produce a
-generic on-screen error and a console message.
+generic on-screen error and a console message. After successful authentication
+and dashboard construction, a confirmation dialog shows the account's
+username, ID and human-readable role before the dashboard becomes visible.
 
 ### `view/DashboardFrame.java`
 
@@ -627,6 +629,7 @@ virtual display such as Xvfb on Linux.
 | `test/sdams/view/DashboardLayoutTest.java` | Authenticates each demo role, checks overview card sizes and table viewport/column alignment across role tabs. |
 | `test/sdams/view/LiveDashboardTableTest.java` | Opens the six dashboards and checks actual tables at widths 900 and 1120, including alignment, spacing, final column and tooltips. |
 | `test/sdams/view/IssueWorkflowTest.java` | Drives dialogs with a Swing timer: creates an instructor issue after a validation retry, resolves it as a facilities officer after remarks retries, checks instructor visibility/edit restriction, and submits a student rating after an invalid-score retry. |
+| `test/sdams/view/LoginSuccessTest.java` | Checks rejected credentials and verifies the success dialog and dashboard for each of the six demo roles. |
 
 The workflow test **writes issue and rating records** and assumes the bundled
 sample data, including booking `BKG008`. Run it against a disposable copy,
@@ -647,7 +650,8 @@ for test_class in \
   sdams.util.TableScrollAlignmentTest \
   sdams.view.DashboardLayoutTest \
   sdams.view.LiveDashboardTableTest \
-  sdams.view.IssueWorkflowTest
+  sdams.view.IssueWorkflowTest \
+  sdams.view.LoginSuccessTest
 do
   xvfb-run -a java -cp "$project_dir/build/classes:$project_dir/build/test-classes" "$test_class"
 done

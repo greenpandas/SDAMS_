@@ -74,6 +74,7 @@ The application creates `data/` and any missing data files on first launch.
 | Attendance Officer | `attendance` | `6` |
 
 These are sample coursework credentials, not secure production passwords.
+Successful login shows the username, user ID and role before opening the dashboard.
 
 ## Project layout
 

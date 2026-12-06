@@ -374,7 +374,9 @@ scope predicate, edit/delete flags, fixed fields, custom actions and export
 flag. `isStaff` includes administrators, instructors and both officer roles,
 but not managers or students.
 
-`overview()` creates small cards. Manager cards count administrators, staff,
+`overview()` creates small cards, plus role-specific quick-action buttons and
+workflow guidance in `overviewHelp()`. The buttons open existing role tabs;
+they do not perform data changes directly. Manager cards count administrators, staff,
 students, payments and paid revenue. Administrator cards count staff,
 students, scheduled classes and payments. Student cards count future
 scheduled classes, active bookings, active bookings without a `PAID` payment,

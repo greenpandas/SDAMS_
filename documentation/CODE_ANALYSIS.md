@@ -374,9 +374,7 @@ scope predicate, edit/delete flags, fixed fields, custom actions and export
 flag. `isStaff` includes administrators, instructors and both officer roles,
 but not managers or students.
 
-`overview()` creates small cards, plus role-specific quick-action buttons and
-workflow guidance in `overviewHelp()`. The buttons open existing role tabs;
-they do not perform data changes directly. Manager cards count administrators, staff,
+`overview()` creates vertically stacked summary bars. Manager bars count administrators, staff,
 students, payments and paid revenue. Administrator cards count staff,
 students, scheduled classes and payments. Student cards count future
 scheduled classes, active bookings, active bookings without a `PAID` payment,
@@ -628,7 +626,7 @@ virtual display such as Xvfb on Linux.
 |---|---|
 | `test/sdams/util/TableLayoutTest.java` | Checks disabled manual column reordering/resizing, viewport filling, horizontal-width preservation and recalculation after cell changes. |
 | `test/sdams/util/TableScrollAlignmentTest.java` | Opens a table window, checks header/body alignment at several scroll positions and sizes, last-column visibility and a full-value tooltip. |
-| `test/sdams/view/DashboardLayoutTest.java` | Authenticates each demo role, checks overview card sizes and table viewport/column alignment across role tabs. |
+| `test/sdams/view/DashboardLayoutTest.java` | Authenticates each demo role, checks vertical overview bar layout at two window sizes and table viewport/column alignment across role tabs. |
 | `test/sdams/view/LiveDashboardTableTest.java` | Opens the six dashboards and checks actual tables at widths 900 and 1120, including alignment, spacing, final column and tooltips. |
 | `test/sdams/view/IssueWorkflowTest.java` | Drives dialogs with a Swing timer: creates an instructor issue after a validation retry, resolves it as a facilities officer after remarks retries, checks instructor visibility/edit restriction, and submits a student rating after an invalid-score retry. |
 | `test/sdams/view/LoginSuccessTest.java` | Checks rejected credentials and verifies the success dialog and dashboard for each of the six demo roles. |

@@ -35,6 +35,34 @@ public final class DashboardLayoutTest {
                         check(card.getWidth() == 220 && card.getHeight() == 95,
                                 "Overview cards must remain compact for " + account[0]);
                     }
+                    for (int[] size : new int[][]{{900, 600}, {1120, 720}}) {
+                        dashboard.setSize(size[0], size[1]);
+                        dashboard.validate();
+                        JPanel help = (JPanel) ((BorderLayout) overview.getLayout()).getLayoutComponent(BorderLayout.SOUTH);
+                        List<JButton> shortcuts = find(help, JButton.class);
+                        check(shortcuts.size() == 3, "Missing quick actions for " + account[0]);
+                        check(find(help, JLabel.class).stream().anyMatch(label -> label.getText().equals("Your workflow")),
+                                "Missing workflow guidance for " + account[0]);
+                        for (JLabel label : find(help, JLabel.class))
+                            check(label.getFontMetrics(label.getFont()).stringWidth(label.getText()) <= label.getWidth(),
+                                    "Overview guidance clipped for " + account[0] + ": " + label.getText());
+                        for (Component card : cards.getComponents())
+                            check(card.getY() + card.getHeight() <= cards.getHeight(),
+                                    "Overview cards clipped for " + account[0]);
+                        for (JButton shortcut : shortcuts) {
+                            check(shortcut.getFontMetrics(shortcut.getFont()).stringWidth(shortcut.getText())
+                                            + shortcut.getInsets().left + shortcut.getInsets().right <= shortcut.getWidth(),
+                                    "Quick action text clipped for " + account[0] + ": " + shortcut.getText());
+                            Rectangle bounds = SwingUtilities.convertRectangle(shortcut.getParent(), shortcut.getBounds(), overview);
+                            check(bounds.x >= 0 && bounds.y >= 0 && bounds.x + bounds.width <= overview.getWidth()
+                                            && bounds.y + bounds.height <= overview.getHeight(),
+                                    "Quick action clipped for " + account[0] + ": " + shortcut.getText());
+                            shortcut.doClick();
+                            check(tabs.getTitleAt(tabs.getSelectedIndex()).equals(shortcut.getText()),
+                                    "Quick action opened the wrong tab for " + account[0]);
+                            tabs.setSelectedIndex(0);
+                        }
+                    }
                     for (int i = 1; i < tabs.getTabCount(); i++) {
                         tabs.setSelectedIndex(i);
                         dashboard.validate();

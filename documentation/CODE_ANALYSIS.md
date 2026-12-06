@@ -374,7 +374,7 @@ scope predicate, edit/delete flags, fixed fields, custom actions and export
 flag. `isStaff` includes administrators, instructors and both officer roles,
 but not managers or students.
 
-`overview()` creates vertically stacked summary bars. Manager bars count administrators, staff,
+`overview()` centers the welcome heading and vertically stacked summary bars. Manager bars count administrators, staff,
 students, payments and paid revenue. Administrator cards count staff,
 students, scheduled classes and payments. Student cards count future
 scheduled classes, active bookings, active bookings without a `PAID` payment,

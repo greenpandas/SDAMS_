@@ -168,9 +168,10 @@ public class DashboardFrame extends JFrame {
 
     private JPanel overview() {
         JPanel panel = StyleUtil.paddedPanel();
-        panel.add(StyleUtil.heading("Welcome, " + user.getFullName()), BorderLayout.NORTH);
-        JPanel cards = new JPanel();
-        cards.setLayout(new BoxLayout(cards, BoxLayout.Y_AXIS));
+        JLabel welcome = StyleUtil.heading("Welcome, " + user.getFullName());
+        welcome.setHorizontalAlignment(SwingConstants.CENTER);
+        panel.add(welcome, BorderLayout.NORTH);
+        JPanel cards = new JPanel(new GridBagLayout());
         cards.setBorder(new EmptyBorder(8, 0, 0, 0));
         cards.setOpaque(false);
         Map<String, String> counts = new LinkedHashMap<>();
@@ -222,11 +223,8 @@ public class DashboardFrame extends JFrame {
             default -> { }
         }
         counts.forEach((label, value) -> {
-            if (cards.getComponentCount() > 0) cards.add(Box.createVerticalStrut(8));
             JPanel card = new JPanel(new BorderLayout(12, 0));
             card.setPreferredSize(new Dimension(520, 60));
-            card.setMaximumSize(new Dimension(520, 60));
-            card.setAlignmentX(Component.LEFT_ALIGNMENT);
             card.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(210, 218, 228)),
                     new EmptyBorder(10, 16, 10, 16)));
             card.setBackground(Color.WHITE);
@@ -237,8 +235,19 @@ public class DashboardFrame extends JFrame {
             total.setFont(new Font("SansSerif", Font.BOLD, 24));
             total.setForeground(StyleUtil.NAVY);
             card.add(title, BorderLayout.CENTER); card.add(total, BorderLayout.EAST);
-            cards.add(card);
+            GridBagConstraints position = new GridBagConstraints();
+            position.gridx = 0;
+            position.gridy = cards.getComponentCount();
+            position.weightx = 1;
+            position.insets = new Insets(0, 0, 8, 0);
+            cards.add(card, position);
         });
+        GridBagConstraints space = new GridBagConstraints();
+        space.gridx = 0;
+        space.gridy = cards.getComponentCount();
+        space.weighty = 1;
+        space.fill = GridBagConstraints.VERTICAL;
+        cards.add(Box.createVerticalGlue(), space);
         panel.add(cards, BorderLayout.CENTER);
         return panel;
     }

@@ -86,8 +86,9 @@ Main
 6. User actions read or write files through `DataStore`; tab selection refreshes
    record and attendance panels. The overview cards are built once when the
    dashboard opens and are not recalculated when a tab is revisited.
-7. Logout asks for confirmation, disposes the dashboard and runs a callback
-   that creates a new login window using the same store.
+7. Logout asks for confirmation. If confirmed, it shows a message identifying
+   the role, disposes the dashboard and runs a callback that creates a new
+   login window using the same store. Choosing No leaves the dashboard open.
 
 Because file operations and most validation run on the EDT, unusually large or
 slow files can make the interface unresponsive. This is a small local
@@ -630,6 +631,7 @@ virtual display such as Xvfb on Linux.
 | `test/sdams/view/LiveDashboardTableTest.java` | Opens the six dashboards and checks actual tables at widths 900 and 1120, including alignment, spacing, final column and tooltips. |
 | `test/sdams/view/IssueWorkflowTest.java` | Drives dialogs with a Swing timer: creates an instructor issue after a validation retry, resolves it as a facilities officer after remarks retries, checks instructor visibility/edit restriction, and submits a student rating after an invalid-score retry. |
 | `test/sdams/view/LoginSuccessTest.java` | Checks rejected credentials and verifies the success dialog and dashboard for each of the six demo roles. |
+| `test/sdams/view/LogoutTest.java` | Checks cancellation and role-specific logout confirmation for all six dashboards. |
 
 The workflow test **writes issue and rating records** and assumes the bundled
 sample data, including booking `BKG008`. Run it against a disposable copy,
@@ -651,7 +653,8 @@ for test_class in \
   sdams.view.DashboardLayoutTest \
   sdams.view.LiveDashboardTableTest \
   sdams.view.IssueWorkflowTest \
-  sdams.view.LoginSuccessTest
+  sdams.view.LoginSuccessTest \
+  sdams.view.LogoutTest
 do
   xvfb-run -a java -cp "$project_dir/build/classes:$project_dir/build/test-classes" "$test_class"
 done

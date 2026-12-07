@@ -61,6 +61,8 @@ public class DashboardFrame extends JFrame {
         logout.addActionListener(e -> {
             if (JOptionPane.showConfirmDialog(this, "Log out of SDAMS?", "Confirm logout",
                     JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
+                JOptionPane.showMessageDialog(this, "You have logged out of the " + user.getRoleName() + " dashboard.",
+                        "Logout successful", JOptionPane.INFORMATION_MESSAGE);
                 dispose();
                 logoutAction.run();
             }

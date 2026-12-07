@@ -76,6 +76,7 @@ The application creates `data/` and any missing data files on first launch.
 
 These are sample coursework credentials, not secure production passwords.
 Successful login shows the username, user ID and role before opening the dashboard.
+After logout is confirmed, a message identifies the role being logged out.
 
 ## Project layout
 
